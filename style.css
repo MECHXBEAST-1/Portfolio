@@ -1,0 +1,566 @@
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #0f0f0f;
+    color: #f1f1f1;
+    overflow-x: hidden;
+    transition: background 0.5s, color 0.5s;
+}
+
+header {
+    background: #1f1f1f;
+    padding: 15px 0;
+    box-sizing: border-box;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+nav h1 {
+    font-size: 2rem;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #f1f1f1;
+    font-size: 1.3rem;
+}
+
+/* Theme Toggle Styles */
+.theme-toggle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    z-index: 10;
+}
+
+.bulb {
+    font-size: 1.7rem;
+    color: #f1f1f1;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.light-mode .bulb {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700;
+}
+
+#theme-string {
+    cursor: grab;
+    width: 20px;
+    height: 40px;
+    overflow: visible;
+    margin-top: 3px;
+}
+
+#theme-string.dragging {
+    cursor: grabbing;
+}
+
+#rope-path {
+    stroke: #f1f1f1;
+    stroke-width: 2.5;
+    fill: none;
+    transition: d 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.light-mode #rope-path {
+    stroke: #2e4d4a;
+}
+
+#theme-string:hover #rope-path {
+    stroke: #00ccff;
+}
+
+/* Light Mode Styles */
+.light-mode {
+    background: #e0f7ef;
+    color: #2e4d4a;
+}
+
+.light-mode header, .light-mode footer {
+    background: #f0fff8;
+}
+
+.light-mode .hero {
+    background: linear-gradient(135deg, #c8f0e6 0%, #f0fff8 100%);
+}
+
+.light-mode .projects-section, .light-mode .skills-section, .light-mode .contact-section, .light-mode .about-section {
+    background: #e0f7ef;
+}
+
+.light-mode .project-card, .light-mode .skill-card {
+    background: #d0ece5;
+}
+
+.light-mode nav ul li a, .light-mode .project-card p, .light-mode .skill-card p, .light-mode .about-content p, .light-mode footer p {
+    color: #2e4d4a;
+}
+
+.light-mode #contact-form input, .light-mode #contact-form textarea {
+    background: #f0fff8;
+    color: #2e4d4a;
+    border: 1px solid #a0c9c2;
+}
+
+.light-mode .email-link {
+    color: #00ccff;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1f1f1f 0%, #3f3f3f 100%);
+}
+
+.hero-content {
+    max-width: 700px;
+    color: white;
+    z-index: 2;
+}
+
+.hero-content p {
+    color: #f1f1f1;
+}
+
+.light-mode .hero-content p {
+    color: #2e4d4a;
+}
+
+.hero h2 {
+    font-size: 4rem;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.explore-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: #00ccff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.explore-btn:hover {
+    background: #0099cc;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Model Switch Arrows */
+.model-switch {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 204, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    z-index: 3;
+}
+
+.model-switch:hover {
+    background: rgba(0, 204, 255, 0.4);
+}
+
+.model-switch i {
+    font-size: 1.5rem;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.left-arrow {
+    left: 20px;
+}
+
+.right-arrow {
+    right: 20px;
+}
+
+.light-mode .model-switch {
+    background: rgba(46, 77, 74, 0.2);
+}
+
+.light-mode .model-switch:hover {
+    background: rgba(46, 77, 74, 0.4);
+}
+
+.light-mode .model-switch i {
+    color: #2e4d4a;
+    text-shadow: 0 0 10px #2e4d4a;
+}
+
+.about-section {
+    padding: 50px 20px;
+    background: #1a1a1a;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.about-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    margin-right: 20px;
+    flex: 1;
+    text-align: left;
+}
+
+.image-container {
+    position: relative;
+    perspective: 1000px;
+}
+
+.main-image, .hover-image {
+    width: 200px;
+    height: auto;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.main-image {
+    position: relative;
+}
+
+.hover-image {
+    position: absolute;
+    top: 0;
+    left:0;
+    transform: scale(0.5);
+    opacity: 0;
+    filter: blur(5px);
+    transition: all 0.5s ease;
+}
+
+.image-container:hover .main-image {
+    filter: blur(5px);
+    transform: scale(1.1);
+}
+
+.image-container:hover .hover-image {
+    transform: scale(1) rotateY(20deg);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.projects-section, .skills-section, .contact-section {
+    padding: 50px 20px;
+    text-align: center;
+    background: #1a1a1a;
+}
+
+.projects-section h2, .skills-section h2, .contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.projects-container, .skills-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.project-card, .skill-card {
+    background: #2f2f2f;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    padding: 20px;
+}
+
+.skill-card p {
+    text-align: justify;
+    margin: 0 auto;
+}
+
+.project-card:hover, .skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.project-card img, .skill-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-card h3, .skill-card h3 {
+    margin: 15px 0;
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+.project-card p, .skill-card p {
+    color: #f1f1f1;
+    margin-bottom: 10px;
+}
+
+.contact-section form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#contact-form input, #contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+#contact-form button {
+    background: #00ccff;
+    border: none;
+    border-radius: 5px;
+    padding: 15px 30px;
+    cursor: pointer;
+    color: white;
+    text-shadow: 0 0 10px #00ccff;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1f1f1f;
+    color: #f1f1f1;
+}
+
+.email-link {
+    color: #00ccff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.email-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Tutorial Modal Styles */
+.tutorial-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+.tutorial-modal.active {
+    display: block;
+}
+
+.tutorial-content {
+    background: #2f2f2f;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    position: absolute;
+    transition: top 0.3s ease, left 0.3s ease; /* Animate position changes */
+}
+
+.tutorial-content.initial {
+    animation: fadeIn 0.3s ease; /* Apply fadeIn only on initial open */
+}
+
+.light-mode .tutorial-content {
+    background: #d0ece5;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tutorial-content h3 {
+    color: #00ccff;
+    text-shadow: 0 0 10px #00ccff;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.tutorial-content p {
+    color: #f1f1f1;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.light-mode .tutorial-content p {
+    color: #2e4d4a;
+}
+
+.tutorial-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.tutorial-buttons button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: #00ccff;
+    color: white;
+    text-shadow: 0 0 10px #00ccff;
+    font-size: 0.8rem;
+}
+
+.tutorial-buttons button:hover {
+    background: #0099cc;
+}
+
+.tutorial-checkbox {
+    margin-top: 10px;
+    color: #f1f1f1;
+    font-size: 0.8rem;
+}
+
+.light-mode .tutorial-checkbox {
+    color: #2e4d4a;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Highlight Effect for Nav Items */
+.highlight {
+    box-shadow: 0 0 20px #00ccff;
+    border: 2px solid #00ccff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    z-index: 1001; /* Above other elements */
+}
+
+.light-mode .highlight {
+    box-shadow: 0 0 20px #2e4d4a;
+    border: 2px solid #2e4d4a;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+
+    .projects-container, .skills-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card, .skill-card {
+        width: 90%;
+    }
+
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about-content p {
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .image-container {
+        margin-top: 20px;
+    }
+
+    .tutorial-content {
+        max-width: 90%;
+        padding: 10px;
+    }
+
+    .tutorial-buttons {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .model-switch {
+        width: 40px;
+        height: 40px;
+    }
+
+    .model-switch i {
+        font-size: 1.2rem;
+    }
+
+    .left-arrow {
+        left: 10px;
+    }
+
+    .right-arrow {
+        right: 10px;
+    }
+}
